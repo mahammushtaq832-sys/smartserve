@@ -1,0 +1,301 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - SmartCafeteria</title> 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #7D5BA6 0%, #B0E0E6 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .orders-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #7D5BA6;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 1rem;
+        }
+
+        .order-card {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #7D5BA6;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        .order-info h4 {
+            color: #7D5BA6;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .order-items {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-direction: column;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-start {
+            background-color: #B0E0E6;
+            color: #7D5BA6;
+            border: 1px solid #B0E0E6;
+        }
+
+        .btn-start:hover {
+            background-color: #7D5BA6;
+            color: white;
+        }
+
+        .btn-ready {
+            background-color: white;
+            color: #7D5BA6;
+            border: 1px solid #7D5BA6;
+        }
+
+        .btn-ready:hover {
+            background-color: #1b5e20;
+            color: white;
+        }
+
+        .btn-cancel {
+            background-color: #ffcdd2;
+            color: #b71c1c;
+            border: 1px solid #b71c1c;
+        }
+
+        .btn-cancel:hover {
+            background-color: #b71c1c;
+            color: white;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e0e0e0;
+            background-color: white;
+            color: #666;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-tab.active {
+            background-color: #7D5BA6;
+            color: white;
+            border-color: #7D5BA6;
+        }
+
+        @media (max-width: 768px) {
+            .order-card {
+                grid-template-columns: 1fr;
+            }
+
+            .order-actions {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo"><img src="{% static 'images/logo-cafeteria.png' %}" alt="Logo" class="icon-png" style="width: 80px; height: 80px; margin-right: 12px;">Staff Panel</div>
+            <ul class="sidebar-menu"> 
+                <li><a href="/menu/staff-dashboard/" class="active">📊 Dashboard</a></li>
+                <li><a href="/menu/staff-orders/">📦 Orders</a></li>
+                <li><a href="/menu/staff-update/">✏️ Update Status</a></li>
+                <li><a href="/menu/staff-ready/">🎯 Ready Orders</a></li>
+                <li><a href="/menu/staff-profile/">👤 Profile</a></li>
+            </ul>
+            <div class="sidebar-user">
+                <div class="user-info">
+                    <div class="user-avatar" onclick="document.getElementById('profileInput').click()" title="Click to change photo">
+                        <img id="avatarPreview" src="" style="display:none">
+                        <span id="avatarPlaceholder">👤</span>
+                    </div>
+                    <input type="file" id="profileInput" hidden accept="image/*" onchange="previewImage(this, 'staff')">
+                    <div class="user-details">
+                        <p class="name">Staff User</p>
+                        <p class="status">Kitchen Staff</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div>
+            <!-- Top Bar -->
+            <div class="topbar">
+                <h1 class="topbar-title">📊 Staff Dashboard</h1>
+                <div class="topbar-actions">
+                    <div id="liveClock" style="font-weight: bold; color: #7D5BA6; border-right: 1px solid #e0e0e0; padding-right: 1rem; margin-right: 0.5rem; font-size: 1.1rem;">00:00:00</div>
+                    <span class="topbar-icon" title="Refresh" onclick="location.reload()">🔄</span>
+                    <span class="topbar-icon" title="Notifications" onclick="alert('Checking for new kitchen alerts...')">🔔 <span style="font-size: 0.8rem;">5</span></span>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Stats -->
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Pending Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">In Progress</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Ready to Pickup</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Orders Today</div>
+                    </div>
+                </div>
+
+                <div class="orders-section">
+                    <h2 class="section-title">🔥 Active Kitchen Orders</h2>
+                    <div id="activeOrdersList">
+                        
+                        <!-- Active orders will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function previewImage(input, role) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('avatarPreview');
+                    const placeholder = document.getElementById('avatarPlaceholder');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    placeholder.style.display = 'none';
+                    localStorage.setItem(role + '_profile_pic', e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        window.addEventListener('load', () => {
+            const savedPic = localStorage.getItem('staff_profile_pic');
+            if (savedPic) {
+                const preview = document.getElementById('avatarPreview');
+                const placeholder = document.getElementById('avatarPlaceholder');
+                preview.src = savedPic;
+                preview.style.display = 'block';
+                placeholder.style.display = 'none';
+            }
+        });
+
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            document.getElementById('liveClock').textContent = timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+       function filterOrders(filter) {
+
+    // Order filtering will work after database integration
+
+}
+
+        function startOrder(orderId) {
+
+    // Start order logic will work after database integration
+
+}
+
+       function cancelOrder(orderId) {
+    if (confirm(`Are you sure you want to cancel ${orderId}?`)) {
+
+        // Cancel order logic will work after database integration
+
+    }
+}
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/menu/login/';
+                window.location.href = '/logout/';
+            }
+        }
+    </script>
+</body>
+</html>

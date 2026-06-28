@@ -1,0 +1,199 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Menu - Admin Dashboard</title> 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        .menu-management {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #7D5BA6;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .btn-add {
+            background-color: #7D5BA6;
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover {
+            background-color: #6A4C93;
+        }
+
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2.5rem;
+        }
+
+        .menu-table th, .menu-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .menu-table th {
+            background-color: #f8f0f8;
+            color: #7D5BA6;
+        }
+
+        .action-btns button {
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .edit-btn { background-color: #B0E0E6; color: #7D5BA6; }
+        .delete-btn { background-color: #ffcdd2; color: #b71c1c; }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-logo"><img src="{% static 'images/logo-cafeteria.png' %}" alt="Logo" class="icon-png" style="width: 80px; height: 80px; margin-right: 12px;">Admin Panel</div>
+            <ul class="sidebar-menu"> 
+                <li><a href="/menu/admin-dashboard/">📊 Dashboard</a></li>
+                <li><a href="/menu/admin-users/">👥 Users</a></li>
+                <li><a href="/menu/admin-menu/" class="active">📝 Menu Form</a></li>
+                <li><a href="/menu/admin-orders/">📋 Orders</a></li>
+                <li><a href="/menu/admin-reports/">📊 Report</a></li>
+                <li><a href="/menu/admin-settings/">⚙️ Settings</a></li>
+                <li><a href="/logout/">🚪 Logout</a></li>
+            </ul>
+            <div class="sidebar-user">
+                <div class="user-info">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <p class="name">Admin User</p>
+                        <p class="status">Administrator</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <div>
+            <div class="topbar">
+                <h1 class="topbar-title">🍔 Manage Menu</h1>
+                <div class="topbar-actions">
+                    <span class="topbar-icon" title="Refresh">🔄</span>
+                    <span class="topbar-icon" title="Notifications">🔔</span>
+                    <span class="topbar-icon" title="Settings">⚙️</span>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="menu-management">
+                    <h2 style="color: #7D5BA6; margin-bottom: 1.5rem;">Add New Menu Item & Categories</h2>
+                    <form id="menuForm" onsubmit="addMenuItem(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Item Name</label>
+                                <input type="text" placeholder="e.g. Chicken Burger" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Select Category</label>
+                                <select required>
+                                    <option value="breakfast">Breakfast</option>
+                                    <option value="lunch">Lunch</option>
+                                    <option value="snacks">Snacks</option>
+                                    <option value="beverages">Beverages</option>
+                                    <option value="desserts">Desserts</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Price (Rs.)</label>
+                                <input type="number" placeholder="450" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Image Path</label>
+                                <input type="text" placeholder="images/burger.jpg">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea rows="3" placeholder="Enter item details..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-add">➕ Add to Menu</button>
+                    </form>
+
+                    <h2 style="color: #7D5BA6; margin-top: 3.5rem; margin-bottom: 1.5rem;">Existing Menu</h2>
+                    <table class="menu-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Chicken Burger</td>
+                                <td>Lunch</td>
+                                <td>Rs. 450</td>
+                                <td class="action-btns">
+                                    <button class="edit-btn">Edit</button>
+                                    <button class="delete-btn">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function addMenuItem(event) {
+            event.preventDefault();
+            alert('Naya item menu mein shamil kar diya gaya hai!');
+            event.target.reset();
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/logout/';
+            }
+        }
+    </script>
+</body>
+</html>

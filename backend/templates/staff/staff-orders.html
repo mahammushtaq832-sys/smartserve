@@ -1,0 +1,124 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - Staff Dashboard</title> 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        .orders-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .orders-table th, .orders-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .orders-table th {
+            background-color: #f8f0f8;
+            color: #7D5BA6;
+        }
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .status-pending { background: #fff9c4; color: #f57f17; }
+        .status-preparing { background: #e3f2fd; color: #1976d2; }
+        .status-ready { background: #c8e6c9; color: #1b5e20; }
+        
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            margin-right: 5px;
+        }
+        .btn-start { background-color: #B0E0E6; color: #7D5BA6; }
+        .btn-ready { background-color: #7D5BA6; color: white; }
+        
+        .order-items-list {
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-logo"><img src="{% static 'images/logo-cafeteria.png' %}" alt="Logo" class="icon-png" style="width: 80px; height: 80px; margin-right: 12px;">Staff Panel</div>
+            <ul class="sidebar-menu"> 
+                <li><a href="/menu/staff-dashboard/">📊 Dashboard</a></li>
+                <li><a href="/menu/staff-orders/" class="active">📦 Orders</a></li>
+                <li><a href="/menu/staff-update/">✏️ Update Status</a></li>
+                <li><a href="/menu/staff-ready/">🎯 Ready Orders</a></li>
+            </ul>
+            <div class="sidebar-user">
+                <div class="user-info">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <p class="name">Staff User</p>
+                        <p class="status">Kitchen Staff</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <div>
+            <div class="topbar">
+                <h1 class="topbar-title">📦 All Orders</h1>
+                <div class="topbar-actions">
+                    <span class="topbar-icon" title="Refresh" onclick="location.reload()">🔄</span>
+                    <span class="topbar-icon" title="Notifications" onclick="alert('Checking for new incoming orders...')">🔔</span>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="orders-container">
+                    <h2 style="color: #7D5BA6; margin-bottom: 1.5rem;">Incoming Kitchen Orders</h2>
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Items</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Orders will appear here-->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateStatus(btn, status) {
+            alert('Order status updated to: ' + status);
+            location.reload(); // Real app mein yahan backend update hoga
+        }
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/logout/';
+            }
+        }
+    </script>
+</body>
+</html>

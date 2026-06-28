@@ -1,0 +1,500 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - SmartCafeteria</title> 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        .notifications-container {
+            display: grid;
+            gap: 2rem;
+            max-width: 800px;
+        }
+
+        .notification-filters {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem; /* */
+            border: 2px solid #1E3A5F; /* Dark blue border for filter buttons */
+            background-color: white; /* */
+            color: #1E3A5F; /* */
+            border-radius: 20px; /* */
+            cursor: pointer; /* */
+            transition: all 0.3s; /* */
+            padding: 0.5rem 1rem; /* */
+            border: 2px solid #1E3A5F; /* Dark blue border for filter buttons */
+            background-color: white; /* */
+            color: #1E3A5F; /* */
+            border-radius: 20px; /* */
+            cursor: pointer; /* */
+            transition: all 0.3s; /* */
+            font-size: 0.9rem; /* */
+            font-weight: 500;
+        }
+
+        .filter-btn.active {
+            background-color: #1E3A5F; /* Dark blue for active filter button */
+            color: white;
+        }
+
+        .notification-item {
+            background-color: white;
+            padding: 1.5rem; /* */
+            border-radius: 10px; /* */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* */ 
+            display: flex;
+            gap: 1.5rem;
+            border-left: 4px solid #2D7A4A;
+            border-left: 4px solid #1E3A5F; /* Dark blue border for notification item */
+            transition: all 0.3s;
+        }
+
+        .notification-item.unread {
+            background-color: #f0f8f5;
+        }
+
+        .notification-item:hover {
+            box-shadow: 0 4px 12px rgba(255, 215, 178, 0.3); /* Shimmering Blush shadow on hover */
+            box-shadow: 0 4px 12px rgba(255, 215, 178, 0.3); /* Pink shadow on hover */
+        }
+
+        .notification-icon {
+            font-size: 2.5rem;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: bold;
+            color: #1E3A5F;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .notification-message {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+
+        .notification-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .notification-time {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .notification-action-btn {
+            padding: 0.4rem 0.8rem;
+            border: 1px solid #e0e0e0;
+            background-color: transparent;
+            color: #1E3A5F; /* Dark blue for action button text */
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            background-color: transparent; /* */
+            color: #1E3A5F; /* Dark blue for action button text */
+            border-radius: 5px; /* */
+            cursor: pointer; /* */
+            font-size: 0.85rem; /* */
+            transition: all 0.3s; /* */
+        }
+
+        .notification-action-btn:hover {
+            background-color: #1E3A5F; /* Dark blue on hover */
+            background-color: #1E3A5F; /* Dark blue on hover */
+            color: white;
+            border-color: #2D7A4A;
+            border-color: #1E3A5F;
+        }
+
+        .priority-high {
+            border-left-color: #d32f2f;
+        }
+
+        .priority-medium {
+            border-left-color: #f57f17;
+        }
+
+        .priority-low {
+            border-left-color: #388e3c;
+            border-left-color: #bbdefb; /* Light blue for low priority */
+        }
+
+        .notification-badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            display: inline-block; /* */
+            padding: 0.25rem 0.6rem; /* */
+            border-radius: 20px; /* */
+            font-size: 0.75rem; /* */
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-ready {
+            background-color: #c8e6c9;
+            color: #1b5e20;
+            background-color: #FFF0E6; /* Light Shimmering Blush for ready badge */
+            color: #1E3A5F; /* Dark blue for text */
+        }
+
+        .badge-alert {
+            background-color: #ffcdd2;
+            color: #b71c1c;
+        }
+
+        .badge-info {
+            background-color: #bbdefb;
+            color: #0d47a1;
+        }
+
+        .no-notifications {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .no-notifications-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .settings-section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .settings-title {
+            font-weight: bold;
+            color: #1E3A5F;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-label {
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            background-color: #ccc;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .toggle-switch.active {
+            background-color: #1E3A5F; /* Dark blue for active toggle switch */
+            background-color: #1E3A5F; /* Dark blue for active toggle switch */
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background-color: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: left 0.3s;
+        }
+
+        .toggle-switch.active::after {
+            left: 26px;
+        }
+
+        @media (max-width: 768px) {
+            .notification-item {
+                flex-direction: column;
+            }
+
+            .notification-icon {
+                min-width: auto;
+                margin-bottom: 0.5rem;
+            }
+
+            .notification-meta {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper no-sidebar">
+
+        <!-- Main Content -->
+        <div>
+            <!-- Top Bar -->
+            <div class="topbar">
+                <div style="display: flex; align-items: center;">
+                    <a href="/" class="logo-text" style="color: #7D5BA6; margin-right: 1rem; display: flex; align-items: center;"><img src="{% static 'images/logo-cafeteria.png' %}" alt="Logo" class="icon-png" style="width: 80px; height: 80px; margin-right: 12px;">SmartCafeteria</a>
+                    <nav class="topbar-nav">
+                        <a href="/menu/">Category Menu</a>
+                        <a href="/menu/orders/">Orders</a>
+                        <a href="/menu/track-order/">Track Order</a>
+                        <a href="/menu/profile/">Profile</a>
+                    </nav>
+                </div>
+                <div class="topbar-actions">
+
+    <a href="/menu/cart/" class="topbar-icon" style="text-decoration:none;">
+        🛒 <span id="cartCount" style="font-size:0.8rem;">0</span>
+    </a>
+
+    <a href="/menu/notifications/" class="topbar-icon" style="text-decoration:none;">
+        🔔 <span id="notificationCount" style="font-size:0.8rem;">0</span>
+    </a>
+
+</div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="notifications-container">
+                    <!-- Filter Buttons -->
+                    <div class="notification-filters">
+                        <button class="filter-btn active" onclick="filterNotifications('all')">All</button>
+                        <button class="filter-btn" onclick="filterNotifications('ready')">Ready</button>
+                        <button class="filter-btn" onclick="filterNotifications('alerts')">Alerts</button>
+                        <button class="filter-btn" onclick="filterNotifications('unread')">Unread</button>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="notification-item unread priority-high">
+                        <div class="notification-icon">🍽️</div>
+                        <div class="notification-content">
+                            <div class="notification-badge badge-ready">Order Ready</div>
+                            <div class="notification-title">Your Order #ORD-2024-001 is Ready!</div>
+                            <div class="notification-message">Your delicious meal has been prepared and is waiting for pickup at the main counter. Please come collect it within the next 30 minutes.</div>
+                            <div class="notification-meta">
+                                <div class="notification-time">📅 Just now</div>
+                                <div class="notification-time">⏱️ 2:50 PM</div>
+                            </div>
+                        </div>
+                        <div class="notification-actions">
+                            <button class="notification-action-btn" onclick="goToTracker()">Track</button>
+                            <button class="notification-action-btn" onclick="dismissNotification(this)">Dismiss</button>
+                        </div>
+                    </div>
+
+                    <div class="notification-item priority-medium">
+                        <div class="notification-icon">⏳</div>
+                        <div class="notification-content">
+                            <div class="notification-badge badge-info">Status Update</div>
+                            <div class="notification-title">Your Order is Being Prepared</div>
+                            <div class="notification-message">Order #ORD-2024-001 is now in the kitchen. It will be ready in approximately 15-20 minutes.</div>
+                            <div class="notification-meta">
+                                <div class="notification-time">📅 15 minutes ago</div>
+                                <div class="notification-time">⏱️ 2:35 PM</div>
+                            </div>
+                        </div>
+                        <div class="notification-actions">
+                            <button class="notification-action-btn" onclick="dismissNotification(this)">Dismiss</button>
+                        </div>
+                    </div>
+
+                    <div class="notification-item priority-low">
+                        <div class="notification-icon">💰</div>
+                        <div class="notification-content">
+                            <div class="notification-badge badge-info">Special Offer</div>
+                            <div class="notification-title">Get 20% Off on Your Next Order</div>
+                            <div class="notification-message">Use code LUNCH20 at checkout for 20% discount on orders above Rs. 500. Valid until May 31, 2024.</div>
+                            <div class="notification-meta">
+                                <div class="notification-time">📅 2 hours ago</div>
+                                <div class="notification-time">⏱️ 12:45 PM</div>
+                            </div>
+                        </div>
+                        <div class="notification-actions">
+                            <button class="notification-action-btn" onclick="goToMenu()">Browse Menu</button>
+                            <button class="notification-action-btn" onclick="dismissNotification(this)">Dismiss</button>
+                        </div>
+                    </div>
+
+                    <div class="notification-item priority-low">
+                        <div class="notification-icon">⭐</div>
+                        <div class="notification-content">
+                            <div class="notification-badge badge-info">Feedback</div>
+                            <div class="notification-title">Rate Your Recent Order</div>
+                            <div class="notification-message">Help us improve! Share your experience with order #ORD-2024-001. Your feedback is valuable to us.</div>
+                            <div class="notification-meta">
+                                <div class="notification-time">📅 5 hours ago</div>
+                                <div class="notification-time">⏱️ 10:00 AM</div>
+                            </div>
+                        </div>
+                        <div class="notification-actions">
+                            <button class="notification-action-btn" onclick="rateFeedback()">Rate</button>
+                            <button class="notification-action-btn" onclick="dismissNotification(this)">Dismiss</button>
+                        </div>
+                    </div>
+
+                    <!-- Notification Settings -->
+                    <div class="settings-section">
+                        <div class="settings-title">🔔 Notification Settings</div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-label">Order Ready Alerts</div>
+                            <div class="toggle-switch active" onclick="toggleSetting(this, 'orderAlerts')"></div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">Order Updates</div>
+                            <div class="toggle-switch active" onclick="toggleSetting(this, 'orderUpdates')"></div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">Promotional Offers</div>
+                            <div class="toggle-switch active" onclick="toggleSetting(this, 'promoOffers')"></div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">Email Notifications</div>
+                            <div class="toggle-switch" onclick="toggleSetting(this, 'emailNotifications')"></div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">Push Notifications</div>
+                            <div class="toggle-switch active" onclick="toggleSetting(this, 'pushNotifications')"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterNotifications(filter) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            alert(`Filtering notifications: ${filter}`);
+        }
+
+        function dismissNotification(btn) {
+            btn.closest('.notification-item').style.opacity = '0.5';
+            setTimeout(() => {
+                btn.closest('.notification-item').remove();
+            }, 300);
+        }
+
+        function goToTracker() {
+            window.location.href = '/menu/track-order/';
+        }
+
+        function goToMenu() {
+            window.location.href = '/menu/';
+        }
+
+        function rateFeedback() {
+            alert('Opening rating dialog for your feedback...');
+        }
+
+        function toggleSetting(element, key) {
+
+    element.classList.toggle('active');
+
+    const isActive = element.classList.contains('active');
+
+    localStorage.setItem(key, isActive);
+
+}
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/logout/';
+            }
+        }
+    
+window.onload = function() {
+
+    const settings = {
+        orderAlerts: 0,
+        orderUpdates: 1,
+        promoOffers: 2,
+        emailNotifications: 3,
+        pushNotifications: 4
+    };
+
+    const toggles = document.querySelectorAll('.toggle-switch');
+
+    Object.keys(settings).forEach(key => {
+
+        const saved = localStorage.getItem(key);
+
+        if (saved === 'true') {
+            toggles[settings[key]].classList.add('active');
+        } else if (saved === 'false') {
+            toggles[settings[key]].classList.remove('active');
+        }
+
+    });
+
+}
+
+const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+
+document.getElementById('cartCount').textContent = cartItems.length;
+
+const notificationCount =
+    document.querySelectorAll('.notification-item').length;
+
+document.getElementById('notificationCount').textContent =
+    notificationCount;
+    
+</script>
+    
+</body>
+</html>

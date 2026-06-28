@@ -1,0 +1,244 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ready Orders - Staff Dashboard</title> 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        .ready-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .ready-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(125, 91, 166, 0.1);
+            text-align: center;
+            border: 3px solid #7D5BA6;
+            position: relative;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ready-badge {
+            position: absolute;
+            top: -15px;
+            right: 10px;
+            background-color: #7D5BA6;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .order-number {
+            font-size: 1.8rem;
+            color: #7D5BA6;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .customer-name {
+            font-size: 1.1rem;
+            color: #7D5BA6;
+            margin-bottom: 1rem;
+        }
+
+        .customer-phone {
+            font-size: 0.9rem;
+            color: #2d5c2d;
+            margin-bottom: 1rem;
+        }
+
+        .ready-time {
+            font-size: 1.5rem;
+            color: #7D5BA6;
+            font-weight: bold;
+            margin: 1rem 0;
+            padding: 1rem;
+            background-color: rgba(255,255,255,0.5);
+            border-radius: 8px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .btn-picked {
+            background-color: #7D5BA6;
+            color: white;
+        }
+
+        .btn-picked:hover {
+            background-color: #6A4C93;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            background-color: #ffcdd2;
+            color: #b71c1c;
+            border: 1px solid #b71c1c;
+        }
+
+        .btn-cancel:hover {
+            background-color: #b71c1c;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+            grid-column: 1 / -1;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #7D5BA6 0%, #B0E0E6 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .ready-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo"><img src="{% static 'images/logo-cafeteria.png' %}" alt="Logo" class="icon-png" style="width: 80px; height: 80px; margin-right: 12px;">Staff Panel</div>
+            <ul class="sidebar-menu"> 
+                <li><a href="/menu/staff-dashboard/">📊 Dashboard</a></li>
+                <li><a href="/menu/staff-orders/">📦 Orders</a></li>
+                <li><a href="/menu/staff-update/">✏️ Update Status</a></li>
+                <li><a href="/menu/staff-ready/" class="active">🎯 Ready Orders</a></li>
+            </ul>
+            <div class="sidebar-user">
+                <div class="user-info">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <p class="name">Staff User</p>
+                        <p class="status">Kitchen Staff</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div>
+            <!-- Top Bar -->
+            <div class="topbar">
+                <h1 class="topbar-title">🎯 Ready Orders</h1>
+                <div class="topbar-actions">
+                    <span class="topbar-icon" title="Refresh" onclick="location.reload()">🔄</span>
+                    <span class="topbar-icon" title="Notifications" onclick="alert('Checking for pickup notifications...')">🔔 <span style="font-size: 0.8rem;">8</span></span>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Stats -->
+                <div class="stats-bar">
+                    <div class="stat-box">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Ready Orders</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Waiting Pickup</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">--</div>
+                        <div class="stat-label">Latest Ready Time</div>
+                    </div>
+                </div>
+
+                <!-- Ready Orders Grid -->
+                <div class="ready-grid" id="readyOrders">
+                    <!-- Ready orders will appear here-->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function markPickedUp(orderId) {
+            const card = event.target.closest('.ready-card');
+            card.style.opacity = '0.5';
+            setTimeout(() => {
+                card.remove();
+                alert(`${orderId} marked as picked up!`);
+            }, 300);
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/logout/';
+            }
+        }
+    </script>
+</body>
+</html>

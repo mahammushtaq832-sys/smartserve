@@ -1,0 +1,267 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SmartCafeteria</title> 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #7D5BA6 0%, #B0E0E6 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .chart-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .chart-title {
+            font-size: 1.3rem;
+            color: #7D5BA6;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 1rem;
+        }
+
+        .chart-placeholder {
+            background-color: #f5f5f5;
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .action-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .action-card:hover {
+            border-color: #B0E0E6;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(125, 91, 166, 0.15);
+        }
+
+        .action-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .action-title {
+            color: #7D5BA6;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-desc {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .recent-orders {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .table thead {
+            background-color: #7D5BA6;
+            color: white;
+        }
+
+        .table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .actions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="sidebar-logo"><img src="{% static 'images/logo-cafeteria.png' %}" alt="Logo" class="icon-png" style="width: 80px; height: 80px; margin-right: 12px;">Admin Panel</div>
+            <ul class="sidebar-menu"> 
+                <li><a href="/menu/admin-dashboard/" class="active">📊 Dashboard</a></li>
+                <li><a href="/menu/admin-users/">👥 Users</a></li>
+                <li><a href="/menu/admin-menu/">📝 Menu Form</a></li>
+                <li><a href="/menu/admin-orders/">📋 Orders</a></li>
+                <li><a href="/menu/admin-reports/">📊 Report</a></li>
+                <li><a href="/menu/admin-settings/">⚙️ Settings</a></li>
+                <li><a href="/menu/admin-profile/">👤 Profile</a></li>
+                <li><a href="/logout/">🚪 Logout</a></li>
+            </ul>
+            <div class="sidebar-user">
+                <div class="user-info">
+                    <div class="user-avatar" onclick="document.getElementById('profileInput').click()" title="Click to change photo">
+                        <img id="avatarPreview" src="" style="display:none">
+                        <span id="avatarPlaceholder">👤</span>
+                    </div>
+                    <input type="file" id="profileInput" hidden accept="image/*" onchange="previewImage(this, 'admin')">
+                    <div class="user-details">
+                        <p class="name">Admin User</p>
+                        <p class="status">Administrator</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div>
+            <!-- Top Bar -->
+            <div class="topbar">
+                <h1 class="topbar-title">📊 Admin Dashboard</h1>
+                <div class="topbar-actions">
+                    <span class="topbar-icon" title="Refresh" onclick="location.reload()">🔄</span>
+                    <span class="topbar-icon" title="Notifications" onclick="alert('Checking for new updates...')">🔔 <span style="font-size: 0.8rem;">2</span></span>
+                    <span class="topbar-icon" title="Settings" onclick="goTo('/menu/admin-settings/')">⚙️</span>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Stats -->
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">{{total_users}}</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);">
+                            <div class="stat-number">{{total_orders}}</div>
+                            <div class="stat-label">Total Orders</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #ffd93d 0%, #ffb81c 100%);">
+                        <div class="stat-number">{{total_revenue}}</div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #6bcf7f 0%, #4ab357 100%);">
+                        <div class="stat-number">{{satisfaction_rate}}%</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="chart-section">
+                    <div class="chart-title">📈 Orders Trend (Last 7 Days)</div>
+                    <div class="chart-placeholder">
+                        📊 Sales & Orders Analytics Chart
+                    </div>
+                </div>
+
+                
+
+                <!-- Recent Orders ... -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function previewImage(input, role) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('avatarPreview');
+                    const placeholder = document.getElementById('avatarPlaceholder');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    placeholder.style.display = 'none';
+                    localStorage.setItem(role + '_profile_pic', e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        window.addEventListener('load', () => {
+            const savedPic = localStorage.getItem('admin_profile_pic');
+            if (savedPic) {
+                const preview = document.getElementById('avatarPreview');
+                const placeholder = document.getElementById('avatarPlaceholder');
+                preview.src = savedPic;
+                preview.style.display = 'block';
+                placeholder.style.display = 'none';
+            }
+        });
+
+        function goTo(page) {
+            window.location.href = page;
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/logout/';
+            }
+        }
+    </script>
+</body>
+</html>

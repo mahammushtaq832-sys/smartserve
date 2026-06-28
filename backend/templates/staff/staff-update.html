@@ -1,0 +1,312 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Status - Staff Dashboard</title> 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        .update-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+
+        .update-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            color: #7D5BA6;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #7D5BA6;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #B0E0E6;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .status-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .status-option {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .status-option:hover {
+            border-color: #B0E0E6;
+        }
+
+        .status-option.selected {
+            background-color: #7D5BA6;
+            color: white;
+            border-color: #7D5BA6;
+        }
+        
+        .status-option-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-option-time {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .btn-submit {
+            background-color: #7D5BA6;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #6A4C93;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-cancel:hover {
+            background-color: #ccc;
+        }
+
+        .order-preview {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .preview-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #7D5BA6;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+        }
+
+        .preview-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .preview-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .preview-label {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 0.25rem;
+        }
+
+        .preview-value {
+            color: #7D5BA6;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .update-container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-preview {
+                position: static;
+            }
+
+            .status-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo"><img src="{% static 'images/logo-cafeteria.png' %}" alt="Logo" class="icon-png" style="width: 80px; height: 80px; margin-right: 12px;">Staff Panel</div>
+            <ul class="sidebar-menu"> 
+                <li><a href="/menu/staff-dashboard/">📊 Dashboard</a></li>
+                <li><a href="/menu/staff-orders/">📦 Orders</a></li>
+                <li><a href="/menu/staff-update/" class="active">✏️ Update Status</a></li>
+                <li><a href="/menu/staff-ready/">🎯 Ready Orders</a></li>
+            </ul>
+            <div class="sidebar-user">
+                <div class="user-info">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <p class="name">Staff User</p>
+                        <p class="status">Kitchen Staff</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div>
+            <!-- Top Bar -->
+            <div class="topbar">
+                <h1 class="topbar-title">✏️ Update Order Status</h1>
+                <div class="topbar-actions">
+                    <span class="topbar-icon" title="Refresh" onclick="location.reload()">🔄</span>
+                    <span class="topbar-icon" title="Notifications" onclick="alert('Viewing kitchen status notifications...')">🔔</span>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="update-container">
+                    <form class="update-form" onsubmit="handleStatusUpdate(event)">
+                        <!-- Order Selection -->
+                        <div class="form-section">
+                            <div class="section-title">Select Order</div>
+                            <div class="form-group">
+                                <label for="orderId">Order ID</label>
+                                <input type="text" id="orderId" placeholder="Enter or select order ID" required>
+                            </div>
+                        </div>
+
+                        <!-- Status Selection -->
+                        <div class="form-section">
+                            <div class="section-title">Update Status</div>
+                            <div class="form-group">
+                                <label>New Status</label>
+                                <div class="status-options">
+                                    <div class="status-option" onclick="selectStatus(this, 'preparing')">
+                                        <div class="status-option-label">🍳 Preparing</div>
+                                        <div class="status-option-time">In kitchen</div>
+                                    </div>
+                                    <div class="status-option selected" onclick="selectStatus(this, 'ready')">
+                                        <div class="status-option-label">✓ Ready</div>
+                                        <div class="status-option-time">For pickup</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="form-section">
+                            <div class="section-title">Additional Notes</div>
+                            <div class="form-group">
+                                <label for="notes">Notes (Optional)</label>
+                                <textarea id="notes" placeholder="Add any special instructions or notes..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="button-group">
+                            <button type="submit" class="btn btn-submit">Update Status</button>
+                            <button type="reset" class="btn btn-cancel">Clear</button>
+                        </div>
+                    </form>
+
+                    <!-- Order Preview -->
+                    <div class="preview-item">
+    <div class="preview-label">Current Orders</div>
+
+    <div class="preview-value">
+        No orders available
+    </div>
+</div>
+</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectStatus(element, status) {
+            const options = document.querySelectorAll('.status-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function handleStatusUpdate(event) {
+            event.preventDefault();
+            const orderId = document.getElementById('orderId').value;
+            alert(`Status updated for ${orderId}`);
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/logout/';
+            }
+        }
+    </script>
+</body>
+</html>

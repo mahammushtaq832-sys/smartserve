@@ -1,0 +1,209 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile - SmartCafeteria</title> 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        .profile-card {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 2rem;
+        }
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #B0E0E6;
+            color: #7D5BA6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-weight: bold;
+            border: 4px solid #7D5BA6;
+            overflow: hidden;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        .profile-avatar-large:hover { opacity: 0.8; }
+        .profile-avatar-large img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .info-item label {
+            display: block;
+            color: #999;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .info-item p {
+            color: #7D5BA6;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .btn-edit {
+            margin-top: 2rem;
+            padding: 0.8rem 2rem;
+            background-color: #7D5BA6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-edit:hover {
+            background-color: #6A4C93;
+        }
+        .edit-input {
+            display: none;
+            width: 100%;
+            padding: 0.6rem;
+            border: 2px solid #B0E0E6;
+            border-radius: 6px;
+            font-size: 1rem;
+            margin-top: 0.2rem;
+        }
+        .editing .view-text { display: none; }
+        .editing .edit-input { display: block; }
+        .button-group { display: flex; gap: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-logo"><img src="{% static 'images/logo-cafeteria.png' %}" alt="Logo" class="icon-png" style="width: 80px; height: 80px; margin-right: 12px;">Admin Panel</div>
+            <ul class="sidebar-menu"> 
+                <li><a href="/menu/admin-dashboard/">📊 Dashboard</a></li>
+                <li><a href="/menu/admin-users/">👥 Users</a></li>
+                <li><a href="/menu/admin-menu/">📝 Menu Form</a></li>
+                <li><a href="/menu/admin-orders/">📋 Orders</a></li>
+                <li><a href="/menu/admin-reports/">📊 Report</a></li>
+                <li><a href="/menu/admin-settings/">⚙️ Settings</a></li>
+                <li><a href="/menu/track-order/">📍 Track Order</a></li>
+                <li><a href="/menu/admin-profile/" class="active">👤 Profile</a></li>
+                <li><a href="/logout/">🚪 Logout</a></li>
+            </ul>
+        </aside>
+        <div>
+            <div class="topbar">
+                <h1 class="topbar-title">👤 Personal Profile</h1>
+            </div>
+            <div class="content">
+                <div class="profile-card" id="profileCard">
+                    <div class="profile-header">
+                        <div class="profile-avatar-large" onclick="document.getElementById('profilePicInput').click()" title="Change Profile Picture">
+                            <img id="profilePreview" src="" style="display:none">
+                            <span id="profilePlaceholder">A</span>
+                        </div>
+                        <input type="file" id="profilePicInput" hidden accept="image/*" onchange="uploadPic(this)">
+                        <div>
+                            <h2 id="display-name" class="view-text" style="color: #7D5BA6; margin-bottom: 0.5rem;">Admin User</h2>
+                            <input type="text" id="edit-name" class="edit-input" value="Admin User" style="font-size: 1.5rem; font-weight: bold;">
+                            <p style="color: #666;">System Administrator</p>
+                        </div>
+                    </div>
+                    <div class="profile-info-grid">
+                        <div class="info-item">
+                            <label>Email Address</label>
+                            <p id="display-email" class="view-text">admin@smartcafeteria.com</p>
+                            <input type="email" id="edit-email" class="edit-input" value="admin@smartcafeteria.com">
+                        </div>
+                        <div class="info-item"><label>Employee ID</label><p>---</p></div>
+                        <div class="info-item">
+                            <label>Phone Number</label>
+                            <p id="display-phone" class="view-text">+92 3** *******</p>
+                            <input type="tel" id="edit-phone" class="edit-input" value="+92 3** *******">
+                        </div>
+                        <div class="info-item"><label>Joining Date</label>---<p></p></div>
+                        <div class="info-item"><label>Account Status</label><p style="color: #2D7A4A;">---</p></div>
+                    </div>
+                    <div class="button-group">
+                        <button id="editBtn" class="btn-edit" onclick="toggleEdit(true)">Edit Profile</button>
+                        <button id="saveBtn" class="btn-edit" style="display:none; background-color: #2D7A4A;" onclick="saveProfile()">Save Changes</button>
+                        <button id="cancelBtn" class="btn-edit" style="display:none; background-color: #999;" onclick="toggleEdit(false)">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function uploadPic(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profilePreview').src = e.target.result;
+                    document.getElementById('profilePreview').style.display = 'block';
+                    document.getElementById('profilePlaceholder').style.display = 'none';
+                    localStorage.setItem('admin_profile_pic', e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function toggleEdit(isEditing) {
+            const card = document.getElementById('profileCard');
+            document.getElementById('editBtn').style.display = isEditing ? 'none' : 'block';
+            document.getElementById('saveBtn').style.display = isEditing ? 'block' : 'none';
+            document.getElementById('cancelBtn').style.display = isEditing ? 'block' : 'none';
+            if (isEditing) card.classList.add('editing');
+            else card.classList.remove('editing');
+        }
+
+        function saveProfile() {
+            const name = document.getElementById('edit-name').value;
+            const email = document.getElementById('edit-email').value;
+            const phone = document.getElementById('edit-phone').value;
+            
+            document.getElementById('display-name').textContent = name;
+            document.getElementById('display-email').textContent = email;
+            document.getElementById('display-phone').textContent = phone;
+            
+            localStorage.setItem('admin_data', JSON.stringify({name, email, phone}));
+            toggleEdit(false);
+            alert('Profile saved!');
+        }
+
+        window.onload = () => {
+            const savedPic = localStorage.getItem('admin_profile_pic');
+            if (savedPic) {
+                document.getElementById('profilePreview').src = savedPic;
+                document.getElementById('profilePreview').style.display = 'block';
+                document.getElementById('profilePlaceholder').style.display = 'none';
+            }
+            const savedData = JSON.parse(localStorage.getItem('admin_data'));
+            if (savedData) {
+                document.getElementById('display-name').textContent = savedData.name;
+                document.getElementById('display-email').textContent = savedData.email;
+                document.getElementById('display-phone').textContent = savedData.phone;
+                document.getElementById('edit-name').value = savedData.name;
+                document.getElementById('edit-email').value = savedData.email;
+                document.getElementById('edit-phone').value = savedData.phone;
+            }
+        };
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) window.location.href = '/logout/';
+        }
+    </script>
+</body>
+</html>

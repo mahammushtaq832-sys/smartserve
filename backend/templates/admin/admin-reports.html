@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Admin Dashboard</title> 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .report-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .report-title {
+            font-size: 1.2rem;
+            color: #1E3A5F;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+        }
+
+        .chart-placeholder {
+            background-color: #f5f5f5;
+            height: 250px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            margin-bottom: 1rem;
+        }
+
+        .report-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-box {
+            background-color: #f9f9f9;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            color: #2D7A4A;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background-color: #1E3A5F; /* Dark blue for buttons */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #152C47; /* Darker blue on hover */
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo"><img src="{% static 'images/logo-cafeteria.png' %}" alt="Logo" class="icon-png" style="width: 80px; height: 80px; margin-right: 12px;">Admin Panel</div> 
+            <ul class="sidebar-menu">
+                <li><a href="/menu/admin-dashboard/">📊 Dashboard</a></li>
+                <li><a href="/menu/admin-users/">👥 Users</a></li>
+                <li><a href="/menu/admin-menu/">📝 Menu Form</a></li>
+                <li><a href="/menu/admin-orders/">📋 Orders</a></li>
+                <li><a href="/menu/admin-reports/" class="active">📊 Report</a></li>
+                <li><a href="/menu/admin-settings/">⚙️ Settings</a></li>
+                <li><a href="/logout/">🚪 Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div>
+            <!-- Top Bar -->
+            <div class="topbar">
+                <h1 class="topbar-title">📊 Reports</h1>
+                <div class="topbar-actions">
+                    <span class="topbar-icon" title="Refresh">🔄</span>
+                    <span class="topbar-icon" title="Notifications">🔔</span>
+                    <span class="topbar-icon" title="Settings">⚙️</span>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="reports-grid">
+                    <!-- Sales Report -->
+<div class="report-card">
+    <h2 class="report-title">💰 Sales Report</h2>
+    <div class="chart-placeholder">No data available</div>
+    <button class="btn">📥 Download</button>
+</div>
+
+<!-- Orders Report -->
+<div class="report-card">
+    <h2 class="report-title">📦 Orders Report</h2>
+    <div class="chart-placeholder">No data available</div>
+    <button class="btn">📥 Download</button>
+</div>
+
+<!-- Customer Report -->
+<div class="report-card">
+    <h2 class="report-title">👥 Customer Report</h2>
+    <div class="chart-placeholder">No data available</div>
+    <button class="btn">📥 Download</button>
+</div>
+
+<!-- Popular Items -->
+<div class="report-card">
+    <h2 class="report-title">⭐ Popular Items</h2>
+    <div class="chart-placeholder">No data available</div>
+    <button class="btn">📥 Download</button>
+</div>
+
+<!-- Staff Performance -->
+<div class="report-card">
+    <h2 class="report-title">⏱️ Staff Performance</h2>
+    <div class="chart-placeholder">No data available</div>
+    <button class="btn">📥 Download</button>
+</div>
+
+<!-- Hourly Traffic -->
+<div class="report-card">
+    <h2 class="report-title">📈 Hourly Traffic</h2>
+    <div class="chart-placeholder">No data available</div>
+    <button class="btn">📥 Download</button>
+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function downloadReport(type) {
+            alert(`Downloading ${type} report...`);
+        }
+    </script>
+</body>
+</html>

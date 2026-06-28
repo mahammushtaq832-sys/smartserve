@@ -1,0 +1,357 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works - SmartCafeteria</title> 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #1E3A5F; /* Dark blue for navigation */
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-nav {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1E3A5F;
+            margin-bottom: 3rem;
+        }
+
+        /* Steps Section */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .step-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .step-card:hover {
+            box-shadow: 0 4px 12px rgba(45, 122, 74, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            background-color: #FFD7B2; /* Shimmering Blush for step number */
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #1E3A5F; /* Dark blue text for step number */
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .step-card h3 {
+            color: #1E3A5F;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .step-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .step-image {
+            margin: 1rem 0;
+            text-align: center;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-image img {
+            max-height: 100%;
+            max-width: 100%;
+            width: auto;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .benefits h2 {
+            color: #1E3A5F;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            min-width: 50px;
+        }
+
+        .benefit-item h4 {
+            color: #1E3A5F; /* Dark blue for benefit title */
+            margin-bottom: 0.5rem;
+        }
+
+        .benefit-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: block;
+            width: fit-content;
+            margin: 2rem auto;
+            background-color: #1E3A5F; /* Dark blue for CTA button */
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            background-color: #152C47; /* Darker blue on hover */
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background-color: #1E3A5F;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .step-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo" style="display: flex; align-items: center;"><img src="{% static 'images/logo-cafeteria.png' %}" alt="Logo" class="icon-png" style="width: 80px; height: 80px; margin-right: 12px; vertical-align: middle;">SmartCafeteria</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/how-it-works/">How It Works</a></li>
+            <li><a href="/menu/">Menu</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="btn-nav" onclick="window.location.href='/login/'">Login</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">How SmartCafeteria Works</h1>
+
+        <!-- Steps -->
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Create Account</h3>
+                <div class="step-image">
+                    <img src="{% static 'images/step-register.svg' %}" alt="Register">
+                </div>
+                <p>Sign up with your email or phone number. It's quick and easy! Your account keeps your order history and preferences secure.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Browse Menu</h3>
+                <div class="step-image">
+                    <img src="{% static 'images/step-menu.svg' %}" alt="Menu">
+                </div>
+                <p>Explore our delicious menu with high-quality food items. Filter by category, price, or dietary preferences. View detailed descriptions and nutritional info.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Add to Cart</h3>
+                <div class="step-image">
+                    <img src="{% static 'images/step-cart.svg' %}" alt="Cart">
+                </div>
+                <p>Select your favorite items and add them to your cart. Customize your order with special instructions or dietary requirements.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h3>Checkout Securely</h3>
+                <div class="step-image">
+                    <img src="{% static 'images/step-payment.svg' %}" alt="Payment">
+                </div>
+                <p>Choose your preferred payment method. We accept all major payment options with encrypted, secure transactions.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">5</div>
+                <h3>Order Confirmation</h3>
+                <div class="step-image">
+                    <img src="{% static 'images/step-confirm.svg' %}" alt="Confirm">
+                </div>
+                <p>Receive instant confirmation with your order number. Your receipt is emailed immediately for your records.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">6</div>
+                <h3>Track & Pick Up</h3>
+                <div class="step-image">
+                    <img src="{% static 'images/step-track.svg' %}" alt="Track">
+                </div>
+                <p>Track your order status in real-time. Get notified when it's ready. Pick up your fresh, hot meal on time!</p>
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="benefits">
+            <h2>Why You'll Love SmartCafeteria</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">⏱️</div>
+                    <div>
+                        <h4>Save Time</h4>
+                        <p>Skip long lines and wait times. Your order is prepared on schedule.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎯</div>
+                    <div>
+                        <h4>Perfect Timing</h4>
+                        <p>Order when you're busy. Pick up when it's convenient for you.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">🔔</div>
+                    <div>
+                        <h4>Real-time Updates</h4>
+                        <p>Know exactly when your order is ready with instant notifications.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">💳</div>
+                    <div>
+                        <h4>Secure Payments</h4>
+                        <p>Multiple payment options with advanced security encryption.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">📱</div>
+                    <div>
+                        <h4>Mobile Friendly</h4>
+                        <p>Order from anywhere using our responsive mobile interface.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">🌟</div>
+                    <div>
+                        <h4>Quality Guaranteed</h4>
+                        <p>Fresh, high-quality meals prepared with care every time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="/login/" class="cta-button">Get Started Now</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 SmartCafeteria. All rights reserved.</p>
+    </footer>
+</body>
+</html>

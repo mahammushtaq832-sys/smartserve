@@ -1,0 +1,118 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - Admin Dashboard</title> 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        .orders-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .orders-table th, .orders-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .orders-table th {
+            background-color: #f8f0f8;
+            color: #7D5BA6;
+        }
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .status-pending { background: #fff9c4; color: #f57f17; }
+        .status-ready { background: #c8e6c9; color: #1b5e20; }
+        .view-btn {
+            background-color: #7D5BA6;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .view-btn:hover { background-color: #6A4C93; }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-logo"><img src="{% static 'images/logo-cafeteria.png' %}" alt="Logo" class="icon-png" style="width: 80px; height: 80px; margin-right: 12px;">Admin Panel</div>
+            <ul class="sidebar-menu"> 
+                <li><a href="/menu/admin-dashboard/">📊 Dashboard</a></li>
+                <li><a href="/menu/admin-users/">👥 Users</a></li>
+                <li><a href="/menu/admin-menu/">📝 Menu Form</a></li>
+                <li><a href="/menu/admin-orders/" class="active">📋 Orders</a></li>
+                <li><a href="/menu/admin-reports/">📊 Report</a></li>
+                <li><a href="/menu/admin-settings/">⚙️ Settings</a></li>
+                <li><a href="/logout/">🚪 Logout</a></li>
+            </ul>
+            <div class="sidebar-user">
+                <div class="user-info">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <p class="name">Admin User</p>
+                        <p class="status">Administrator</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <div>
+            <div class="topbar">
+                <h1 class="topbar-title">📋 All Orders</h1>
+                <div class="topbar-actions">
+                    <span class="topbar-icon" title="Refresh">🔄</span>
+                    <span class="topbar-icon" title="Notifications">🔔</span>
+                    <span class="topbar-icon" title="Settings">⚙️</span>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="orders-section">
+                    <h2>All Customer Orders</h2>
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <!--Orders will appear here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function viewOrder(id) {
+            alert('Order Details for ' + id + ' are being loaded...');
+        }
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/logout/';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Admin Dashboard</title> 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        .settings-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .settings-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            color: #7D5BA6;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 1rem;
+        }
+
+        .settings-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .item-label {
+            font-weight: bold;
+            color: #7D5BA6;
+            margin-bottom: 0.75rem;
+        }
+
+        .item-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .select-input,
+        .text-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .select-input:focus,
+        .text-input:focus {
+            outline: none;
+            border-color: #B0E0E6;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: #7D5BA6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #6A4C93;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background-color: #d32f2f;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #b71c1c;
+            transform: translateY(-2px);
+        }
+
+        .employee-list {
+            margin-top: 1rem;
+        }
+
+        .employee-item {
+            background-color: #f9f9f9;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .employee-info {
+            flex: 1;
+        }
+
+        .employee-name {
+            font-weight: bold;
+            color: #7D5BA6;
+        }
+
+        .employee-role {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .user-list {
+            margin-top: 1rem;
+        }
+
+        .user-item {
+            background-color: #f9f9f9;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: #7D5BA6;
+        }
+
+        .user-email {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .status-active {
+            background-color: #c8e6c9;
+            color: #1b5e20;
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-blocked {
+            background-color: #ffcdd2;
+            color: #b71c1c;
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo"><img src="{% static 'images/logo-cafeteria.png' %}" alt="Logo" class="icon-png" style="width: 80px; height: 80px; margin-right: 12px;">Admin Panel</div>
+            <ul class="sidebar-menu"> 
+                <li><a href="/menu/admin-dashboard/">📊 Dashboard</a></li>
+                <li><a href="/menu/admin-users/">👥 Users</a></li>
+                <li><a href="/menu/admin-menu/">📝 Menu Form</a></li>
+                <li><a href="/menu/admin-orders/">📋 Orders</a></li>
+                <li><a href="/menu/admin-reports/">📊 Report</a></li>
+                <li><a href="/menu/admin-settings/" class="active">⚙️ Settings</a></li>
+                <li><a href="/logout/">🚪 Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div>
+            <!-- Top Bar -->
+            <div class="topbar">
+                <h1 class="topbar-title">⚙️ Settings</h1>
+                <div class="topbar-actions">
+                    <span class="topbar-icon" title="Refresh">🔄</span>
+                    <span class="topbar-icon" title="Notifications">🔔</span>
+                    <span class="topbar-icon" title="Settings">⚙️</span>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="settings-container">
+                    <!-- Manage Employees -->
+                    <div class="settings-section">
+                        <h2 class="section-title">👨‍💼 Manage Staff</h2>
+                        
+                        <div class="settings-item">
+                            <div class="item-label">Add New Employee</div>
+                            <div class="item-description">Hire a new staff member</div>
+                            <input type="text" class="text-input" placeholder="Full Name">
+                            <input type="email" class="text-input" placeholder="Email Address">
+                            <select class="select-input">
+                                <option>Select Role</option>
+                                <option>Kitchen Staff</option>
+                                <option>Counter Staff</option>
+                                <option>Manager</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="addEmployee()">Add Employee</button>
+                        </div>
+
+                        <div class="settings-item">
+    <div class="item-label">Current Staff</div>
+
+    <div class="employee-list">
+        <!-- Staff data will appear here -->
+    </div>
+</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manage Users -->
+                   <div class="settings-item">
+    <div class="item-label">Users Management</div>
+
+    <div class="item-description">
+        Block or unblock customer accounts
+    </div>
+
+    <div class="user-list">
+        <!-- Users data will appear here -->
+    </div>
+</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Termination Confirmation Modal -->
+    <div id="fireModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 class="section-title" style="border: none; margin-bottom: 1rem;">Confirm Termination</h2>
+            <p id="fireModalMessage">Are you sure you want to fire this employee?</p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeFireModal()">Cancel</button>
+                <button class="btn btn-danger" id="confirmFireBtn" style="flex: 1;">Confirm Fire</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentEmployeeToFire = '';
+
+        function addEmployee() {
+            alert('Employee added successfully!');
+        }
+
+        function fireEmployee(name) {
+            currentEmployeeToFire = name;
+            const modal = document.getElementById('fireModal');
+            const message = document.getElementById('fireModalMessage');
+            message.innerHTML = `Are you sure you want to fire <strong>${name}</strong>? This action cannot be undone.`;
+            modal.style.display = 'flex';
+        }
+
+        function closeFireModal() {
+            document.getElementById('fireModal').style.display = 'none';
+        }
+
+        document.getElementById('confirmFireBtn').onclick = function() {
+    if (currentEmployeeToFire) {
+
+        // Employee fire logic will be added with database
+
+        closeFireModal();
+    }
+};
+        function blockUser(name) {
+    if (confirm(`Are you sure you want to block ${name}?`)) {
+
+        // Block user logic will be added with database
+
+    }
+}
+       function unblockUser(name) {
+
+    // Unblock user logic will be added with database
+
+}
+    </script>
+</body>
+</html>
